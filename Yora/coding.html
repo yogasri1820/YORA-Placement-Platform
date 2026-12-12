@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YORA | Java Coding Practice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="coding-page">
+
+<header class="coding-header">
+    <a href="dashboard.html" class="logo">YORA<span>.</span></a>
+    <div>
+        <span>JAVA PRACTICE</span>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </div>
+</header>
+
+<main class="coding-container">
+
+    <section class="coding-intro">
+        <p class="dashboard-eyebrow">PROGRAMMING PRACTICE</p>
+        <h1>Java Coding Challenges</h1>
+        <p>Learn Java. Solve problems. Prepare for placements.</p>
+    </section>
+
+    <!-- DIFFICULTY FILTERS -->
+
+    <section class="difficulty-section">
+        <h2>Choose Difficulty</h2>
+
+        <div class="difficulty-filters">
+            <button class="filter-button active" data-level="all">
+                All Questions
+            </button>
+
+            <button class="filter-button" data-level="Beginner">
+                Beginner
+            </button>
+
+            <button class="filter-button" data-level="Intermediate">
+                Intermediate
+            </button>
+
+            <button class="filter-button" data-level="Advanced">
+                Advanced
+            </button>
+        </div>
+    </section>
+
+    <section class="coding-layout">
+
+        <!-- QUESTION LIST -->
+
+        <aside class="question-list-panel">
+            <h2>Questions</h2>
+            <p id="questionCount">Loading questions...</p>
+
+            <div id="questionList">
+                Loading...
+            </div>
+        </aside>
+
+        <!-- QUESTION DESCRIPTION -->
+
+        <aside class="question-panel">
+
+            <p class="dashboard-eyebrow" id="questionNumber">
+                QUESTION
+            </p>
+
+            <h2 id="questionTitle">Select a question</h2>
+
+            <span class="difficulty" id="questionDifficulty">
+                Beginner
+            </span>
+
+            <h3>Problem Description</h3>
+            <p id="questionDescription">
+                Select a coding question to begin.
+            </p>
+
+            <h3>Example</h3>
+
+            <div class="example-box">
+                <p>Input</p>
+                <pre id="exampleInput"></pre>
+
+                <p>Expected Output</p>
+                <pre id="expectedOutput"></pre>
+            </div>
+
+            <h3>Instructions</h3>
+            <ul id="questionInstructions"></ul>
+
+            <button class="download-button" id="downloadQuestion">
+                Download Question
+            </button>
+
+        </aside>
+
+        <!-- JAVA EDITOR -->
+
+        <section class="editor-panel">
+
+            <div class="editor-heading">
+                <div>
+                    <span>ONLINE EDITOR</span>
+                    <h2>Java Solution</h2>
+                </div>
+
+                <span class="language-tag">Java</span>
+            </div>
+
+            <textarea id="javaCode" spellcheck="false">import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        int n = sc.nextInt();
+        int[] arr = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        int largest = arr[0];
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > largest) {
+                largest = arr[i];
+            }
+        }
+
+        System.out.println(largest);
+
+        sc.close();
+    }
+}</textarea>
+
+            <label for="customInput">Custom Input</label>
+
+            <textarea id="customInput" class="input-box"></textarea>
+
+            <div class="editor-actions">
+                <button class="run-button" id="runCode">
+                    Run Code
+                </button>
+
+                <button class="submit-button" id="submitCode">
+                    Submit Solution
+                </button>
+            </div>
+
+            <div class="output-panel">
+                <h3>Output</h3>
+                <pre id="output">Your output will appear here.</pre>
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- VS CODE SECTION -->
+
+    <section class="vscode-section">
+
+        <h2>Prefer using VS Code?</h2>
+
+        <p>
+            Download the question, solve it on your computer,
+            and upload your Java source file.
+        </p>
+
+        <label for="javaFile">Upload your Java solution</label>
+
+        <input type="file" id="javaFile" accept=".java">
+
+        <p id="fileStatus">No file selected.</p>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
