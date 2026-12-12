@@ -1,6 +1,6 @@
 
 // YORA MOBILE NAVIGATION
-
+const API_BASE_URL = "https://yora-placement-platform.onrender.com";
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
@@ -49,7 +49,7 @@ if (registerForm) {
 
         try {
             const response = await fetch(
-                "http://localhost:8081/api/auth/register",
+                `${API_BASE_URL}/api/auth/register`,
                 {
                     method: "POST",
                     headers: {
@@ -93,7 +93,7 @@ if (loginForm) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8081/api/auth/login",
+                `${API_BASE_URL}/api/auth/login`,
                 {
                     method: "POST",
                     credentials: "include",
@@ -237,7 +237,7 @@ async function loadCodingQuestions() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8081/api/coding/questions",
+            `${API_BASE_URL}/api/coding/questions`,
             {
                 method: "GET",
                 credentials: "include"
