@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YORA | Student Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .academic-card {
+            background: #141916;
+            border: 1px solid #29312b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .academic-card h2 {
+            margin: 8px 0 20px;
+        }
+
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .academic-item {
+            background: #0b0f0c;
+            border: 1px solid #29312b;
+            border-radius: 8px;
+            padding: 17px;
+            min-width: 0;
+        }
+
+        .academic-item p {
+            color: #9ca69d;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .academic-item h3 {
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .completion-card {
+            background: #141916;
+            border: 1px solid #29312b;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+
+        .completion-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .completion-top h3 {
+            font-size: 16px;
+        }
+
+        .completion-top span {
+            color: #b6f36a;
+            font-weight: bold;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            background: #29312b;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #b6f36a;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .skills-display {
+            color: #b6f36a;
+            font-size: 13px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .dashboard-message {
+            color: #9ca69d;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 700px) {
+            .academic-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <aside class="dashboard-sidebar">
+
+        <a href="index.html" class="logo">YORA<span>.</span></a>
+
+        <p class="sidebar-label">MENU</p>
+
+        <a class="sidebar-link active" href="dashboard.html">Overview</a>
+        <a class="sidebar-link" href="#coding">Coding Practice</a>
+        <a class="sidebar-link" href="#aptitude">Aptitude Tests</a>
+        <a class="sidebar-link" href="#interview">Interview Prep</a>
+        <a class="sidebar-link" href="#resume">Resume Builder</a>
+        <a class="sidebar-link" href="#jobs">Job Opportunities</a>
+        <a class="sidebar-link" href="profile.html">My Profile</a>
+
+        <div class="sidebar-bottom">
+            <a href="index.html" class="sidebar-link">Back to Website</a>
+            <a href="login.html" class="sidebar-link" id="logoutButton">Logout</a>
+        </div>
+
+    </aside>
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="dashboard-eyebrow">STUDENT WORKSPACE</p>
+                <h1>Dashboard Overview</h1>
+                <p>Track your preparation and move closer to your career goals.</p>
+            </div>
+
+            <div class="profile-circle" id="profileInitial">S</div>
+        </header>
+
+        <section class="welcome-card">
+            <div>
+                <p>WELCOME TO YORA</p>
+                <h2>Welcome, <span id="studentName">Student</span>!</h2>
+                <p>Your placement preparation journey starts here.</p>
+            </div>
+
+            <a href="#coding" class="dashboard-button">Start Practising</a>
+        </section>
+
+        <!-- PROFILE COMPLETION -->
+
+        <section class="completion-card">
+
+            <div class="completion-top">
+                <h3>Profile Completion</h3>
+                <span id="completionPercentage">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="completionBar"></div>
+            </div>
+
+            <p class="dashboard-message" id="completionMessage">
+                Complete your profile to build your professional identity.
+            </p>
+
+        </section>
+
+        <!-- STUDENT ACADEMIC PROFILE -->
+
+        <section class="academic-card">
+
+            <p class="dashboard-eyebrow">YOUR INFORMATION</p>
+
+            <h2>My Academic Profile</h2>
+
+            <div class="academic-grid">
+
+                <div class="academic-item">
+                    <p>Full Name</p>
+                    <h3 id="displayName">Loading...</h3>
+                </div>
+
+                <div class="academic-item">
+                    <p>Email Address</p>
+                    <h3 id="displayEmail">Loading...</h3>
+                </div>
+
+                <div class="academic-item">
+                    <p>College / University</p>
+                    <h3 id="displayCollege">Not added</h3>
+                </div>
+
+                <div class="academic-item">
+                    <p>Course</p>
+                    <h3 id="displayCourse">Not added</h3>
+                </div>
+
+                <div class="academic-item">
+                    <p>Graduation Year</p>
+                    <h3 id="displayYear">Not added</h3>
+                </div>
+
+                <div class="academic-item">
+                    <p>Skills</p>
+                    <h3 class="skills-display" id="displaySkills">Not added</h3>
+                </div>
+
+            </div>
+
+            <a href="profile.html" class="dashboard-button"
+               style="display:inline-block;margin-top:22px;">
+                Edit My Profile
+            </a>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Problems Solved</p>
+                <h2>00</h2>
+                <span>Coding tracker coming soon</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Aptitude Tests</p>
+                <h2>00</h2>
+                <span>Test tracker coming soon</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Interview Sessions</p>
+                <h2>00</h2>
+                <span>Interview tracker coming soon</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Preparation Progress</p>
+                <h2>0%</h2>
+                <span>Activity tracking coming soon</span>
+            </div>
+
+        </section>
+
+        <!-- CODING -->
+
+        <section class="dashboard-section" id="coding">
+
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-eyebrow">BUILD YOUR SKILLS</p>
+                    <h2>Programming Practice</h2>
+                </div>
+
+                <span>Choose a language</span>
+            </div>
+
+            <div class="language-grid">
+
+                <a href="coding.html" class="language-card">
+                    <h3>Java</h3>
+                    <p>Practice core Java and DSA</p>
+                    <span>Start learning →</span>
+                </a>
+
+                <a href="#" class="language-card">
+                    <h3>Python</h3>
+                    <p>Learn Python programming</p>
+                    <span>Coming soon</span>
+                </a>
+
+                <a href="#" class="language-card">
+                    <h3>C / C++</h3>
+                    <p>Strengthen your fundamentals</p>
+                    <span>Coming soon</span>
+                </a>
+
+                <a href="#" class="language-card">
+                    <h3>JavaScript</h3>
+                    <p>Practise web development</p>
+                    <span>Coming soon</span>
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- PREPARATION -->
+
+        <section class="dashboard-section" id="aptitude">
+
+            <div class="section-heading">
+                <div>
+                    <p class="dashboard-eyebrow">PLACEMENT READINESS</p>
+                    <h2>Continue Your Preparation</h2>
+                </div>
+            </div>
+
+            <div class="preparation-grid">
+
+                <div class="preparation-card" id="interview">
+                    <h3>Interview Preparation</h3>
+                    <p>Prepare for technical and HR interviews.</p>
+                    <a href="#">Explore →</a>
+                </div>
+
+                <div class="preparation-card" id="resume">
+                    <h3>Resume Builder</h3>
+                    <p>Create a professional placement resume.</p>
+                    <a href="#">Build Resume →</a>
+                </div>
+
+                <div class="preparation-card" id="jobs">
+                    <h3>Job Opportunities</h3>
+                    <p>Explore companies and placement openings.</p>
+                    <a href="#">Explore Jobs →</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            © 2026 YORA. Your career preparation platform.
+        </footer>
+
+    </main>
+
+    <script>
+
+        const API = "http://127.0.0.1:8081";
+
+        async function loadStudentDashboard() {
+
+            try {
+
+                // LOAD STUDENT ACCOUNT
+
+                const studentResponse = await fetch(
+                    API + "/api/student/me",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (studentResponse.status === 401) {
+                    window.location.href = "login.html";
+                    return;
+                }
+
+                if (!studentResponse.ok) {
+                    throw new Error("Unable to load student details.");
+                }
+
+                const student = await studentResponse.json();
+
+                document.getElementById("studentName").textContent =
+                    student.fullName || "Student";
+
+                document.getElementById("displayName").textContent =
+                    student.fullName || "Not available";
+
+                document.getElementById("displayEmail").textContent =
+                    student.email || "Not available";
+
+                document.getElementById("profileInitial").textContent =
+                    (student.fullName || "S").charAt(0).toUpperCase();
+
+                // LOAD SAVED PROFILE
+
+                const profileResponse = await fetch(
+                    API + "/api/student/profile",
+                    {
+                        method: "GET",
+                        credentials: "include"
+                    }
+                );
+
+                if (!profileResponse.ok) {
+                    throw new Error("Unable to load student profile.");
+                }
+
+                const profile = await profileResponse.json();
+
+                document.getElementById("displayCollege").textContent =
+                    profile.college || "Not added";
+
+                document.getElementById("displayCourse").textContent =
+                    profile.course || "Not added";
+
+                document.getElementById("displayYear").textContent =
+                    profile.graduationYear || "Not added";
+
+                document.getElementById("displaySkills").textContent =
+                    profile.skills || "Not added";
+
+                // CALCULATE PROFILE COMPLETION
+
+                const fields = [
+                    student.fullName,
+                    student.email,
+                    profile.college,
+                    profile.course,
+                    profile.graduationYear,
+                    profile.skills,
+                    profile.phone,
+                    profile.github,
+                    profile.linkedin
+                ];
+
+                const completedFields = fields.filter(
+                    field => field && String(field).trim() !== ""
+                ).length;
+
+                const percentage = Math.round(
+                    (completedFields / fields.length) * 100
+                );
+
+                document.getElementById("completionPercentage").textContent =
+                    percentage + "%";
+
+                document.getElementById("completionBar").style.width =
+                    percentage + "%";
+
+                document.getElementById("completionMessage").textContent =
+                    percentage === 100
+                        ? "Excellent! Your profile is complete."
+                        : "Complete more profile details to improve your professional identity.";
+
+            } catch (error) {
+
+                console.error("Dashboard error:", error);
+
+                document.getElementById("completionMessage").textContent =
+                    "Unable to load all dashboard information. Please refresh.";
+
+            }
+
+        }
+
+        loadStudentDashboard();
+
+    </script>
+
+</body>
+</html>
