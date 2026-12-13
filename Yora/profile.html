@@ -77,11 +77,11 @@
 
 
 <script>
-const API = "http://127.0.0.1:8081";
+const API = "https://yora-placement-platform.onrender.com";
 
 async function loadProfile() {
     try {
-        const studentResponse = await fetch(API + "/api/student/me", {
+        const studentResponse = await fetch(API + "/api/auth/me", {
             credentials: "include"
         });
 
