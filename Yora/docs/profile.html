@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YORA | Student Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="profile-topbar">
+    <a href="index.html" class="logo">YORA<span>.</span></a>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+        <a href="index.html" class="logo">YORA<span>.</span></a>
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">My Profile</a>
+            <a href="login.html" id="logoutButton">Logout</a>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+
+        <section class="profile-heading">
+            <p>YOUR ACCOUNT</p>
+            <h1>Student Profile</h1>
+            <p>Complete your details and build your professional identity.</p>
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-avatar" id="profileInitial">S</div>
+
+            <h2 id="studentName">Loading...</h2>
+            <p id="studentEmail">Loading email...</p>
+
+            <form id="profileForm">
+
+                <h3>Academic Information</h3>
+
+                <label for="college">College / University</label>
+                <input type="text" id="college" placeholder="Enter your college name" required>
+
+                <label for="course">Course</label>
+                <input type="text" id="course" placeholder="e.g. B.Tech Computer Science" required>
+
+                <label for="graduationYear">Graduation Year</label>
+                <input type="text" id="graduationYear" placeholder="e.g. 2028" required>
+
+                <h3>Professional Information</h3>
+
+                <label for="skills">Skills</label>
+                <textarea id="skills" placeholder="Java, HTML, CSS, SQL..." rows="4"></textarea>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+
+                <label for="github">GitHub Profile</label>
+                <input type="url" id="github" placeholder="https://github.com/username">
+
+                <label for="linkedin">LinkedIn Profile</label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/username">
+
+                <button type="submit" class="dashboard-button">
+                    Save Profile
+                </button>
+
+            </form>
+
+            <p id="profileMessage"></p>
+
+        </section>
+
+    </main>
+
+
+<script>
+const API = "https://yora-placement-platform.onrender.com";
+
+async function loadProfile() {
+    try {
+        const studentResponse = await fetch(API + "/api/auth/me", {
+            credentials: "include"
+        });
+
+        if (!studentResponse.ok) {
+            window.location.href = "login.html";
+            return;
+        }
+
+        const student = await studentResponse.json();
+
+        document.getElementById("studentName").textContent = student.fullName;
+        document.getElementById("studentEmail").textContent = student.email;
+        document.getElementById("profileInitial").textContent =
+            student.fullName.charAt(0).toUpperCase();
+
+        const response = await fetch(API + "/api/student/profile", {
+            credentials: "include"
+        });
+
+        if (!response.ok) {
+            throw new Error("Could not load profile.");
+        }
+
+        const profile = await response.json();
+
+        ["college", "course", "graduationYear", "skills", "phone", "github", "linkedin"]
+            .forEach(field => {
+                document.getElementById(field).value = profile[field] || "";
+            });
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("profileMessage").textContent =
+            "Unable to load profile. Please try again.";
+    }
+}
+
+document.getElementById("profileForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const profile = {
+        college: document.getElementById("college").value.trim(),
+        course: document.getElementById("course").value.trim(),
+        graduationYear: document.getElementById("graduationYear").value.trim(),
+        skills: document.getElementById("skills").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        github: document.getElementById("github").value.trim(),
+        linkedin: document.getElementById("linkedin").value.trim()
+    };
+
+    try {
+        const response = await fetch(API + "/api/student/profile", {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(profile)
+        });
+
+        const result = await response.json();
+
+        document.getElementById("profileMessage").textContent =
+            response.ok ? result.message : (result.message || "Unable to save profile.");
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("profileMessage").textContent =
+            "Cannot connect to YORA server.";
+    }
+});
+
+loadProfile();
+</script>
+
+</body>
+</html>
