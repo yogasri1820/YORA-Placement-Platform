@@ -14,7 +14,11 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api/auth")
 @CrossOrigin(
-    origins = "http://127.0.0.1:5500",
+    origins = {
+        "https://yogasri1820.github.io",
+        "http://127.0.0.1:5500",
+        "http://localhost:5500"
+    },
     allowCredentials = "true"
 )
 public class LoginController {
@@ -66,14 +70,12 @@ public class LoginController {
 
         Student loggedInStudent = student.get();
 
-        // Invalidate an existing session, if one exists
         HttpSession oldSession = sessionRequest.getSession(false);
 
         if (oldSession != null) {
             oldSession.invalidate();
         }
 
-        // Create a new session
         HttpSession newSession = sessionRequest.getSession(true);
 
         newSession.setAttribute(
@@ -89,5 +91,34 @@ public class LoginController {
         );
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<?> getLoggedInStudent(
+            HttpSession session) {
+
+        Long studentId = (Long) session.getAttribute("studentId");
+
+        if (studentId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("message", "Please login first."));
+        }
+
+        var student = studentRepository.findById(studentId);
+
+        if (student.isEmpty()) {
+            session.invalidate();
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("message", "Student account not found."));
+        }
+
+        Student currentStudent = student.get();
+
+        return ResponseEntity.ok(Map.of(
+            "studentId", currentStudent.getId(),
+            "fullName", currentStudent.getFullName(),
+            "email", currentStudent.getEmail()
+        ));
     }
 }
